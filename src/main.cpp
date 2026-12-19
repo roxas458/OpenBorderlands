@@ -5,7 +5,7 @@
 #include <iostream>
 #include <exception>
 int main(int argc,char** argv){
-    std::cout<<"OpenBorderlands 0.3.3\n";
+    std::cout<<"OpenBorderlands 0.3.4\n";
     if(argc==3 && std::string_view(argv[1])=="--index"){try{for(const auto& p:ob::index_packages(argv[2])) std::cout<<p.string()<<'\n';return 0;}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
     if(argc!=2){std::cout<<"Usage: OpenBorderlands <package-file>\n";return argc==1?0:2;}
     try {
