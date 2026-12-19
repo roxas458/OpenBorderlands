@@ -2,7 +2,7 @@
 
 Independent open-source engine reimplementation targeting Borderlands (2009).
 
-Version 0.2.0: experimental UE3 summary inspection for a limited header layout. No gameplay, table decoding or asset loading yet.
+Version 0.3.0 development snapshot: experimental package summary, UTF-16 string decoding and recursive package file indexing. Table decoding, decompression and third-party integration remain pending.
 
 ## Build
 
@@ -15,3 +15,5 @@ ctest --test-dir build -C Release --output-on-failure
 ```
 
 Run `OpenBorderlands <package-file>` to inspect the package summary. SDL3 and Vulkan are planned. Original assets and proprietary engine code are not distributed. Unofficial project, unaffiliated with Gearbox or 2K.
+
+Use `OpenBorderlands --index <game-directory>` to list candidate package files.
