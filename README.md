@@ -2,7 +2,7 @@
 
 Independent open-source engine reimplementation targeting Borderlands (2009).
 
-Version 0.3.1 development snapshot: experimental name and import table decoding for a fixed UE3 layout. Export decoding, compression and third-party integration remain pending. Retail compatibility is unverified.
+Version 0.3.2 development snapshot: bounded binary payload access and optional zlib stream decompression. UE3 compressed chunk framing, export decoding and asset deserialization are not implemented. Retail compatibility remains unverified.
 
 ## Build
 
