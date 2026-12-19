@@ -1,4 +1,5 @@
 #include "ob/summary.hpp"
+#include "ob/strings.hpp"
 #include <fstream>
 #include <stdexcept>
 namespace ob {
@@ -27,14 +28,8 @@ PackageSummary read_summary(const std::filesystem::path& path) {
     s.licensee_version=static_cast<std::uint16_t>(read(2,s.big_endian));
     s.header_size=u32();
     if (s.header_size<44 || s.header_size>static_cast<std::uint64_t>(static_cast<std::streamoff>(size))) throw std::runtime_error("Unsupported header size");
-    auto length=u32();
-    if (length>4096 || 44ULL+length>s.header_size) throw std::runtime_error("Unsupported folder encoding or length");
-    for (std::uint32_t i=0;i<length;++i) {
-        int c=in.get();
-        if(c==EOF) throw std::runtime_error("Truncated folder");
-        if(i+1==length) {if(c!=0) throw std::runtime_error("Unterminated folder");}
-        else s.folder.push_back(static_cast<char>(c));
-    }
+    s.folder=read_fstring(in,s.big_endian);
+    if(static_cast<std::streamoff>(in.tellg())+28>s.header_size) throw std::runtime_error("Truncated summary");
     s.flags=u32();
     s.name_count=u32(); s.name_offset=u32();
     s.export_count=u32(); s.export_offset=u32();
