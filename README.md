@@ -2,7 +2,7 @@
 
 Independent open-source engine reimplementation targeting Borderlands (2009).
 
-**Status:** Early development. No original gameplay or asset compatibility yet.
+Version 0.1.0: experimental C++20 foundation and Unreal package signature inspection. No gameplay or asset loading yet.
 
 ## Build
 
@@ -14,11 +14,4 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-## Roadmap
-
-- 0.1.0: Engine foundation and package inspection.
-- 0.2.0: Unreal package reader.
-- 0.3.0: Original asset loading.
-- Later: rendering, world simulation, interface and gameplay compatibility.
-
-SDL3 and Vulkan integration are planned, not implemented yet. Original game assets and proprietary Unreal Engine code are not included. This project is unofficial and unaffiliated with Gearbox or 2K.
+Run `OpenBorderlands <package-file>` to inspect the package signature. SDL3 and Vulkan are planned. Original assets and proprietary engine code are not distributed. Unofficial project, unaffiliated with Gearbox or 2K.
