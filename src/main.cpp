@@ -1,16 +1,12 @@
-#include "ob/package.hpp"
+#include "ob/summary.hpp"
 #include <iostream>
-int main(int argc, char** argv) {
-    std::cout << "OpenBorderlands 0.1.0\n";
-    if (argc != 2) {
-        std::cout << "Usage: OpenBorderlands <package-file>\n";
-        return argc == 1 ? 0 : 2;
-    }
-    switch (ob::inspect_package(argv[1])) {
-        case ob::PackageStatus::valid_signature: std::cout << "Unreal package signature detected (not validated).\n"; return 0;
-        case ob::PackageStatus::invalid_signature: std::cerr << "Unknown signature\n"; break;
-        case ob::PackageStatus::truncated: std::cerr << "Truncated file\n"; break;
-        case ob::PackageStatus::unreadable: std::cerr << "Cannot read file\n"; break;
-    }
-    return 1;
+#include <exception>
+int main(int argc,char** argv){
+    std::cout<<"OpenBorderlands 0.2.0\n";
+    if(argc!=2){std::cout<<"Usage: OpenBorderlands <package-file>\n";return argc==1?0:2;}
+    try {
+        auto s=ob::read_summary(argv[1]);
+        std::cout<<"Version: "<<s.version<<" / "<<s.licensee_version<<"\nHeader: "<<s.header_size<<"\nNames: "<<s.name_count<<" @ "<<s.name_offset<<"\nImports: "<<s.import_count<<" @ "<<s.import_offset<<"\nExports: "<<s.export_count<<" @ "<<s.export_offset<<"\n";
+        return 0;
+    } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
 }
