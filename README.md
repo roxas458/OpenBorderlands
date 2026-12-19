@@ -2,7 +2,7 @@
 
 Independent open-source engine reimplementation targeting Borderlands (2009).
 
-Version 0.3.2 development snapshot: bounded binary payload access and optional zlib stream decompression. UE3 compressed chunk framing, export decoding and asset deserialization are not implemented. Retail compatibility remains unverified.
+Version 0.3.3 development snapshot: virtual range reader for externally supplied maps of independent zlib streams. Native UE3 chunk framing, LZO, export serialization and BulkData remain pending. Retail compatibility is unverified.
 
 ## Build
 
