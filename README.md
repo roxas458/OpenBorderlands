@@ -2,7 +2,7 @@
 
 Independent open-source engine reimplementation targeting Borderlands (2009).
 
-Version 0.3.3 development snapshot: virtual range reader for externally supplied maps of independent zlib streams. Native UE3 chunk framing, LZO, export serialization and BulkData remain pending. Retail compatibility is unverified.
+Version 0.3.4 development snapshot: experimental UE3 zlib block framing decoder. Not yet connected to package summary chunk maps. LZO, exports, BulkData and retail validation remain pending. Version is frozen until compatibility audit.
 
 ## Build
 
