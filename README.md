@@ -2,7 +2,7 @@
 
 Independent open-source engine reimplementation targeting Borderlands (2009).
 
-Version 0.3.0 development snapshot: experimental package summary, UTF-16 string decoding and recursive package file indexing. Table decoding, decompression and third-party integration remain pending.
+Version 0.3.1 development snapshot: experimental name and import table decoding for a fixed UE3 layout. Export decoding, compression and third-party integration remain pending. Retail compatibility is unverified.
 
 ## Build
 
